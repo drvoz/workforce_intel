@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Clinical Intelligence Scholar — Distinction Track</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2EFEB;      /* OSF "Pampas" */
+    --card:#FBFAF7;
+    --ink:#2B2A28;         /* near OSF "Tuatara" */
+    --ink-soft:#5B655F;
+    --ink-faint:#8B948E;
+    --teal:#12707F;
+    --teal-deep:#00576B;   /* OSF "Blue Stone" */
+    --teal-pale:#DCE9EA;
+    --green:#4E8209;       /* OSF "Green Leaf" — sparing use */
+    --gold:#B58D22;
+    --gold-soft:#F3E7C0;
+    --line:#D6D3C9;
+    --line-soft:#E6E3D9;
+    --radius:3px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px 80px;}
+
+  /* ---------- HEADER ---------- */
+  header{padding:56px 28px 0;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    max-width:920px;
+    margin:0 auto 18px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);display:inline-block;}
+  h1.title{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    font-size:clamp(32px, 5vw, 50px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    max-width:920px;
+    margin:0 auto 12px;
+  }
+  .title em{font-style:italic; color:var(--teal-deep); font-weight:500;}
+  .subhead{
+    max-width:640px;
+    margin:0 auto 40px;
+    color:var(--ink-soft);
+    font-size:16.5px;
+  }
+
+  /* ---------- SAMPLE PROJECT ---------- */
+  .pipeline{padding-left:2px; margin-bottom:8px;}
+  .pl-step{display:flex; gap:16px; position:relative; padding-bottom:24px;}
+  .pl-step:not(:last-child)::before{
+    content:"";
+    position:absolute;
+    left:15px; top:34px; bottom:-8px;
+    width:1px;
+    background:var(--line);
+  }
+  .pl-num{
+    flex:0 0 32px; width:32px; height:32px;
+    border-radius:50%;
+    background:var(--teal-deep);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px; font-weight:600;
+    z-index:1;
+  }
+  .pl-step.keystone .pl-num{background:var(--gold);}
+  .pl-body{padding-top:3px;}
+  .pl-body h4{margin:0 0 4px; font-family:'Newsreader',serif; font-size:15.5px; font-weight:600;}
+  .pl-body p{margin:0; font-size:13.5px; color:var(--ink-soft);}
+  .pl-example{
+    font-size:12px;
+    color:var(--teal-deep);
+    background:var(--teal-pale);
+    border-radius:var(--radius);
+    padding:5px 10px;
+    margin-top:7px;
+    display:inline-block;
+  }
+
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:10px;}
+  .stat-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-top:3px solid var(--teal-deep);
+    border-radius:var(--radius);
+    padding:18px 14px;
+    text-align:center;
+  }
+  .stat-value{font-family:'Newsreader',serif; font-size:28px; font-weight:600; color:var(--teal-deep);}
+  .stat-label{font-size:11.5px; color:var(--ink-soft); margin-top:5px; line-height:1.4;}
+
+  .source-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    color:var(--teal-deep);
+    text-decoration:none;
+    border-bottom:1px solid var(--teal-pale);
+    padding-bottom:1px;
+  }
+  .source-link:hover{border-bottom-color:var(--teal-deep);}
+
+  /* ---------- HEADER: logo mark ---------- */
+  .header-top{
+    max-width:920px;
+    margin:0 auto 18px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .header-top .eyebrow{margin:0;}
+  .mark{width:44px; height:44px; flex:0 0 auto;}
+
+  /* ---------- HERO BANNER ---------- */
+  .hero-banner{
+    max-width:920px;
+    margin:0 auto 22px;
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+
+  /* ---------- HERO: distinction track diagram ---------- */
+  .hero-diagram{
+    max-width:920px;
+    margin:0 auto 8px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px 32px 26px;
+  }
+  .hero-row{display:flex;align-items:center;gap:0;flex-wrap:wrap;}
+  .core-bar{
+    flex:1 1 320px;
+    background:var(--teal-deep);
+    color:#fff;
+    padding:20px 22px;
+    border-radius:var(--radius);
+    position:relative;
+  }
+  .core-bar .label-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    opacity:0.7;
+    margin-bottom:4px;
+  }
+  .core-bar .label-main{font-size:19px;font-weight:600;}
+  .core-bar .label-sub{font-size:13px;opacity:0.75;margin-top:3px;}
+  .connector{
+    width:44px;
+    height:2px;
+    background:repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 11px);
+    flex:0 0 44px;
+    margin:0 -1px;
+    position:relative;
+    top:0;
+  }
+  .badge{
+    flex:0 0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    padding:16px 22px;
+    border:1.5px dashed var(--gold);
+    border-radius:50px;
+    background:var(--gold-soft);
+    text-align:center;
+    min-width:200px;
+  }
+  .badge .badge-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:9.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+  }
+  .badge .badge-main{
+    font-family:'Newsreader', serif;
+    font-size:17px;
+    font-weight:600;
+    color:var(--teal-deep);
+    line-height:1.15;
+  }
+  .hero-caption{
+    margin-top:20px;
+    padding-top:18px;
+    border-top:1px solid var(--line-soft);
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .hero-caption strong{color:var(--ink);}
+
+  /* ---------- TABS ---------- */
+  nav.tabs{
+    max-width:920px;
+    margin:36px auto 0;
+    display:flex;
+    gap:2px;
+    border-bottom:1px solid var(--line);
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14px;
+    font-weight:500;
+    color:var(--ink-faint);
+    background:none;
+    border:none;
+    padding:12px 16px 13px;
+    cursor:pointer;
+    white-space:nowrap;
+    border-bottom:2px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .tab-btn:hover{color:var(--ink);}
+  .tab-btn.active{color:var(--teal-deep); border-bottom-color:var(--teal-deep); font-weight:600;}
+  .tab-btn .tnum{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:var(--gold);
+    margin-right:6px;
+  }
+
+  main{max-width:920px;margin:0 auto;}
+  .panel{display:none; padding-top:38px; animation:fadeIn .25s ease;}
+  .panel.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  h2.panel-title{
+    font-family:'Newsreader', serif;
+    font-size:26px;
+    font-weight:500;
+    margin:0 0 6px;
+  }
+  .panel-lede{color:var(--ink-soft); font-size:15px; max-width:640px; margin:0 0 30px;}
+
+  /* source pill — distinct from assumption: this is sourced/adapted content, not a drafting guess */
+  .source-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    background:var(--teal-pale);
+    border:1px solid #bcd6d9;
+    border-radius:20px;
+    padding:2px 9px 2px 7px;
+    margin:0 4px;
+    vertical-align:middle;
+    white-space:nowrap;
+  }
+  .source-tag::before{content:"◆"; font-size:7px;}
+
+  .ksja-bullets{margin:0 0 14px; padding:0; list-style:none;}
+  .ksja-bullets li{
+    padding:8px 0;
+    border-bottom:1px solid var(--line-soft);
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  .ksja-bullets li:last-child{border-bottom:none;}
+  .ksja-bullets li strong{color:var(--ink); font-weight:600;}
+
+  /* assumption pill */
+  .assume{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:9.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--gold);
+    background:var(--gold-soft);
+    border:1px solid #e3d19c;
+    border-radius:20px;
+    padding:2px 9px 2px 7px;
+    margin-left:8px;
+    vertical-align:middle;
+    white-space:nowrap;
+  }
+  .assume::before{content:"◆"; font-size:7px;}
+
+  /* ---------- KSJA STAMP (signature element) ---------- */
+  .ksja-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-bottom:28px;
+  }
+  .ksja-stamp{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 14px 16px;
+    text-align:center;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+    position:relative;
+  }
+  .ksja-stamp:hover{border-color:var(--teal);}
+  .ksja-stamp.active{background:var(--teal-deep); border-color:var(--teal-deep);}
+  .ksja-letter{
+    font-family:'Newsreader', serif;
+    font-size:44px;
+    font-weight:500;
+    color:var(--teal-deep);
+    line-height:1;
+    display:block;
+    margin-bottom:8px;
+    transition:color .15s ease;
+  }
+  .ksja-stamp.active .ksja-letter{color:#fff;}
+  .ksja-word{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    transition:color .15s ease;
+  }
+  .ksja-stamp.active .ksja-word{color:var(--teal-pale);}
+
+  .ksja-detail{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--teal-deep);
+    border-radius:var(--radius);
+    padding:22px 26px;
+    margin-bottom:40px;
+  }
+  .ksja-detail h3{
+    font-family:'Newsreader', serif;
+    font-size:19px;
+    font-weight:600;
+    margin:0 0 10px;
+    color:var(--teal-deep);
+  }
+  .ksja-detail p{margin:0 0 14px; font-size:14.5px; color:var(--ink-soft);}
+  .ksja-output{
+    font-size:13.5px;
+    background:var(--teal-pale);
+    border-radius:var(--radius);
+    padding:10px 14px;
+    color:var(--teal-deep);
+  }
+  .ksja-output strong{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; display:block; margin-bottom:3px;}
+
+  /* quarter stepper */
+  .qstepper{display:flex; gap:10px; margin-top:6px;}
+  .qcard{
+    flex:1;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-top:3px solid var(--gold);
+    border-radius:var(--radius);
+    padding:16px 14px;
+  }
+  .qcard .qnum{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--gold); font-weight:600; margin-bottom:6px;}
+  .qcard .qtext{font-size:13px; color:var(--ink-soft); line-height:1.45;}
+
+  /* generic cards / grid */
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+  }
+  .card h4{
+    font-family:'Newsreader', serif;
+    font-size:16.5px;
+    font-weight:600;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  .card p{margin:0; font-size:13.8px; color:var(--ink-soft);}
+  ul.plain{margin:0; padding:0; list-style:none;}
+  ul.plain li{
+    padding:10px 0;
+    border-bottom:1px solid var(--line-soft);
+    font-size:14px;
+    color:var(--ink-soft);
+    display:flex;
+    gap:10px;
+  }
+  ul.plain li:last-child{border-bottom:none;}
+  ul.plain li::before{content:"—"; color:var(--gold); flex:0 0 auto;}
+  ul.plain li strong{color:var(--ink); font-weight:600;}
+
+  table.opstable{width:100%; border-collapse:collapse; margin-bottom:8px;}
+  table.opstable th, table.opstable td{
+    text-align:left;
+    padding:11px 14px;
+    font-size:13.8px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  table.opstable th{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    font-weight:600;
+  }
+  table.opstable td.k{color:var(--ink); font-weight:600; width:34%;}
+  table.opstable td.v{color:var(--ink-soft);}
+
+  /* tiers */
+  .tier-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:10px;}
+  .tier{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 18px 16px;
+  }
+  .tier .tier-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:#fff;
+    background:var(--teal-deep);
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+  .tier h4{font-family:'Newsreader',serif; font-size:16px; font-weight:600; margin:0 0 6px;}
+  .tier p{font-size:13.3px; color:var(--ink-soft); margin:0 0 10px;}
+  .tier .tier-support{font-size:12.5px; color:var(--teal-deep); border-top:1px solid var(--line-soft); padding-top:8px;}
+
+  /* dual-count diagram */
+  .dual-diagram{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 28px;
+    margin-bottom:10px;
+  }
+  .dual-top{
+    background:var(--ink);
+    color:#fff;
+    font-family:'Newsreader',serif;
+    font-size:16px;
+    padding:12px 18px;
+    border-radius:var(--radius);
+    max-width:340px;
+    margin:0 auto 20px;
+    text-align:center;
+  }
+  .dual-branches{display:flex; justify-content:center; gap:60px; position:relative; flex-wrap:wrap;}
+  .branch{
+    flex:0 0 260px;
+    text-align:center;
+  }
+  .branch .check{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--teal-pale);
+    color:var(--teal-deep);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 8px;
+    font-size:16px;
+  }
+  .branch.dim .check{background:var(--line-soft); color:var(--ink-faint);}
+  .branch .branch-title{font-weight:600; font-size:14px; margin-bottom:3px;}
+  .branch .branch-sub{font-size:12.5px; color:var(--ink-soft);}
+
+  /* finance */
+  .finance-principle{
+    display:flex;
+    gap:16px;
+    padding:16px 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .finance-principle:last-child{border-bottom:none;}
+  .finance-principle .fmark{
+    font-family:'Newsreader', serif;
+    font-size:22px;
+    color:var(--gold);
+    flex:0 0 30px;
+  }
+  .finance-principle .ftext strong{display:block; font-size:14.5px; margin-bottom:3px;}
+  .finance-principle .ftext span{font-size:13.5px; color:var(--ink-soft);}
+
+  footer{
+    max-width:920px;
+    margin:60px auto 0;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    font-size:12px;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+
+  @media (max-width:640px){
+    .grid-2{grid-template-columns:1fr;}
+    .tier-row{grid-template-columns:1fr;}
+    .ksja-row{grid-template-columns:repeat(2,1fr);}
+    .hero-row{flex-direction:column; align-items:stretch;}
+    .connector{width:2px; height:30px; align-self:center; background:repeating-linear-gradient(180deg, var(--gold) 0 6px, transparent 6px 11px);}
+    .badge{border-radius:var(--radius);}
+    .dual-branches{gap:24px;}
+    .qstepper{flex-direction:column;}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <svg class="mark" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI & Clinical Intelligence Distinction Track seal">
+      <defs>
+        <path id="hdArcTop" d="M 34,120 A 86,86 0 0 1 206,120" fill="none"/>
+        <path id="hdArcBottom" d="M 206,120 A 86,86 0 0 1 34,120" fill="none"/>
+      </defs>
+      <circle cx="120" cy="120" r="116" fill="#00576B"/>
+      <circle cx="120" cy="120" r="116" fill="none" stroke="#B58D22" stroke-width="2"/>
+      <circle cx="120" cy="120" r="106" fill="none" stroke="#F2EFEB" stroke-width="1" opacity="0.35"/>
+      <text font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="600" letter-spacing="2.2" fill="#F2EFEB">
+        <textPath href="#hdArcTop" startOffset="50%" text-anchor="middle">AI &amp; CLINICAL INTELLIGENCE</textPath>
+      </text>
+      <text font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="600" letter-spacing="2.2" fill="#F2EFEB">
+        <textPath href="#hdArcBottom" startOffset="50%" text-anchor="middle">DISTINCTION TRACK</textPath>
+      </text>
+      <circle cx="120" cy="120" r="76" fill="#F2EFEB"/>
+      <circle cx="120" cy="120" r="76" fill="none" stroke="#B58D22" stroke-width="1.25"/>
+      <g fill="none" stroke="#00576B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 60,124 L 78,124 L 86,106 L 96,140 L 104,124 L 118,124"/>
+        <path d="M 118,124 L 132,113" stroke="#4E8209"/>
+        <path d="M 132,113 L 150,124" stroke="#4E8209"/>
+        <path d="M 132,113 L 146,101" stroke="#4E8209"/>
+        <path d="M 150,124 L 168,116" stroke="#4E8209"/>
+      </g>
+      <g fill="#B58D22">
+        <circle cx="118" cy="124" r="3.4"/><circle cx="132" cy="113" r="3.4"/><circle cx="150" cy="124" r="3.4"/>
+        <circle cx="146" cy="101" r="3.4"/><circle cx="168" cy="116" r="3.4"/>
+      </g>
+      <g fill="#B58D22">
+        <path d="M 78,158 l 2.6,6.4 6.4,2.6 -6.4,2.6 -2.6,6.4 -2.6,-6.4 -6.4,-2.6 6.4,-2.6 z"/>
+        <path d="M 162,158 l 2.6,6.4 6.4,2.6 -6.4,2.6 -2.6,6.4 -2.6,-6.4 -6.4,-2.6 6.4,-2.6 z"/>
+      </g>
+    </svg>
+    <div class="eyebrow">Theme G · Broad Scholarly Capacity · Draft for Discussion</div>
+  </div>
+  <h1 class="title">AI &amp; Clinical Intelligence <em>Scholar</em></h1>
+  <p class="subhead">An optional Distinction Track layered onto the existing, robust 12‑month APP fellowship — not a new fellowship, not a competing track.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="hero-banner">
+    <svg viewBox="0 0 1600 560" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block;">
+      <defs>
+        <path id="hArcTop" d="M 1414,120 A 86,86 0 0 1 1586,120" fill="none"/>
+        <path id="hArcBottom" d="M 1586,120 A 86,86 0 0 1 1414,120" fill="none"/>
+      </defs>
+      <rect width="1600" height="560" fill="#F2EFEB"/>
+      <rect x="0" y="552" width="1600" height="8" fill="#B58D22"/>
+      <circle cx="1230" cy="300" r="230" fill="none" stroke="#00576B" stroke-width="1" opacity="0.08"/>
+      <circle cx="1230" cy="300" r="170" fill="none" stroke="#00576B" stroke-width="1" opacity="0.10"/>
+      <g fill="none" stroke="#00576B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+        <path d="M 900,360 L 970,360 L 1000,290 L 1040,410 L 1075,360 L 1140,360"/>
+        <path d="M 1140,360 L 1210,320" stroke="#4E8209"/>
+        <path d="M 1210,320 L 1290,362" stroke="#4E8209"/>
+        <path d="M 1210,320 L 1275,258" stroke="#4E8209"/>
+        <path d="M 1290,362 L 1380,326" stroke="#4E8209"/>
+        <path d="M 1275,258 L 1360,232" stroke="#4E8209"/>
+      </g>
+      <g fill="#B58D22">
+        <circle cx="1140" cy="360" r="6"/><circle cx="1210" cy="320" r="6"/><circle cx="1290" cy="362" r="6"/>
+        <circle cx="1275" cy="258" r="6"/><circle cx="1380" cy="326" r="6"/><circle cx="1360" cy="232" r="6"/>
+      </g>
+      <g transform="translate(1414,214)">
+        <circle cx="86" cy="86" r="86" fill="#00576B"/>
+        <circle cx="86" cy="86" r="86" fill="none" stroke="#B58D22" stroke-width="1.5"/>
+        <text font-family="'IBM Plex Mono',monospace" font-size="9.5" font-weight="600" letter-spacing="1.8" fill="#F2EFEB"><textPath href="#hArcTop" startOffset="50%" text-anchor="middle">AI &amp; CLINICAL INTELLIGENCE</textPath></text>
+        <text font-family="'IBM Plex Mono',monospace" font-size="9.5" font-weight="600" letter-spacing="1.8" fill="#F2EFEB"><textPath href="#hArcBottom" startOffset="50%" text-anchor="middle">DISTINCTION TRACK</textPath></text>
+        <circle cx="86" cy="86" r="56" fill="#F2EFEB"/>
+        <g fill="none" stroke="#00576B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 48,90 L 60,90 L 65,79 L 71,99 L 76,90 L 86,90"/>
+          <path d="M 86,90 L 96,82" stroke="#4E8209"/>
+          <path d="M 96,82 L 108,90" stroke="#4E8209"/>
+        </g>
+        <g fill="#B58D22"><circle cx="86" cy="90" r="2.6"/><circle cx="96" cy="82" r="2.6"/><circle cx="108" cy="90" r="2.6"/></g>
+      </g>
+      <text x="96" y="150" font-family="'IBM Plex Mono',monospace" font-size="15" font-weight="600" letter-spacing="3" fill="#00576B">OSF ADVANCED PRACTICE PROVIDER FELLOWSHIP · THEME G</text>
+      <text x="94" y="248" font-family="'Newsreader',Georgia,serif" font-weight="500" font-size="72" fill="#2B2A28">AI &amp; Clinical</text>
+      <text x="94" y="322" font-family="'Newsreader',Georgia,serif" font-weight="500" font-size="72" fill="#2B2A28">Intelligence</text>
+      <text x="94" y="396" font-family="'Newsreader',Georgia,serif" font-weight="500" font-style="italic" font-size="72" fill="#00576B">Distinction Track</text>
+      <path d="M 700,368 l 3.2,7.8 7.8,3.2 -7.8,3.2 -3.2,7.8 -3.2,-7.8 -7.8,-3.2 7.8,-3.2 z" fill="#B58D22"/>
+      <text x="96" y="450" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="20" fill="#5B655F">An added distinction within the existing 12‑month APP Fellowship —</text>
+      <text x="96" y="478" font-family="'IBM Plex Sans',Arial,sans-serif" font-size="20" fill="#5B655F">not a new program, not a competing track.</text>
+    </svg>
+  </div>
+
+  <div class="hero-diagram">
+    <div class="hero-row">
+      <div class="core-bar">
+        <div class="label-eyebrow">Existing · Unchanged</div>
+        <div class="label-main">Core APP Fellowship</div>
+        <div class="label-sub">12 months · already established and running</div>
+      </div>
+      <div class="connector"></div>
+      <div class="badge">
+        <div class="badge-tag">Optional distinction track</div>
+        <div class="badge-main">AI &amp; Clinical Intelligence Scholar</div>
+      </div>
+    </div>
+    <div class="hero-caption">
+      <strong>The Distinction Track activates, it doesn't add.</strong> When a fellow's core capstone happens to sit in the AI/clinical‑intelligence domain, triad mentorship and shared‑desk support layer on top of that <em>same</em> project. Fellows outside that domain are unaffected — no exclusivity cost, no duplicated work.
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabNav">
+    <button class="tab-btn active" data-tab="ksja"><span class="tnum">01</span>Competency Model</button>
+    <button class="tab-btn" data-tab="concept"><span class="tnum">02</span>Concept</button>
+    <button class="tab-btn" data-tab="goals"><span class="tnum">03</span>Goals</button>
+    <button class="tab-btn" data-tab="ops"><span class="tnum">04</span>Operations</button>
+    <button class="tab-btn" data-tab="assess"><span class="tnum">05</span>Assessment</button>
+    <button class="tab-btn" data-tab="finance"><span class="tnum">06</span>Finance</button>
+    <button class="tab-btn" data-tab="sample"><span class="tnum">07</span>Sample Project</button>
+  </nav>
+
+  <main>
+
+    <!-- ===================== KSJA ===================== -->
+    <section class="panel active" id="panel-ksja">
+      <h2 class="panel-title">The Competency Model</h2>
+      <p class="panel-lede">Knowledge → Abilities → Judgment → Skills <span class="source-tag">adapted from the Innovator Framework</span> — scaled from physician-innovator scope to APP Fellows evaluating AI at the point of care. Click a letter to see what fellows learn.</p>
+      <p class="panel-lede" style="margin-top:-18px;">Judgment is placed deliberately before Skills. Two fellows can have the same technical ability and still reach different outcomes, because judgment — not technique — decides which tool to trust, when evidence is enough, and when to escalate. Skills are how a judgment, once made, gets carried out.</p>
+
+      <div class="ksja-row" id="ksjaRow"></div>
+      <div class="ksja-detail" id="ksjaDetail"></div>
+
+      <h3 style="font-family:'Newsreader',serif; font-size:18px; font-weight:600; margin:0 0 4px;">Quarterly milestone arc</h3>
+      <p class="panel-lede" style="margin-bottom:16px;">Runs concurrently with the core fellowship's existing 12‑month rhythm <span class="assume">assumption</span> — the Distinction Track doesn't extend the timeline.</p>
+      <div class="qstepper">
+        <div class="qcard"><div class="qnum">Q1</div><div class="qtext">Define question; QI/IRB determination; literature foundation.</div></div>
+        <div class="qcard"><div class="qnum">Q2</div><div class="qtext">Data access, methods, and analysis plan set.</div></div>
+        <div class="qcard"><div class="qnum">Q3</div><div class="qtext">Execute and analyze the evaluation/QI study.</div></div>
+        <div class="qcard"><div class="qnum">Q4</div><div class="qtext">Abstract + manuscript or implementation report; present at OSF symposium.</div></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONCEPT ===================== -->
+    <section class="panel" id="panel-concept">
+      <h2 class="panel-title">Concept</h2>
+      <p class="panel-lede">What the Distinction Track is, and isn't — and why the dual‑count design is its core advantage.</p>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <h4>What it is</h4>
+          <p>An optional, additional credential — <span class="assume">assumption: name TBD</span> — that select fellows layer onto the existing 12‑month APP fellowship, built around the KSJA scholarship arc: validating, evaluating, and safely implementing AI/clinical‑intelligence tools at the point of care.</p>
+        </div>
+        <div class="card">
+          <h4>What it isn't</h4>
+          <p>Not a new fellowship, not a redesign of the core curriculum, and not a research mandate. It draws on Theme G's "broad scholarly capacity" model — proportionate scholarship, not funded discovery.</p>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Newsreader',serif; font-size:19px; font-weight:600; margin:0 0 4px;">The dual‑count advantage</h3>
+      <p class="panel-lede" style="margin-bottom:18px;">One project can satisfy two requirements at once — support concentrates where the work is already in‑domain, without asking every fellow to do more.</p>
+
+      <div class="dual-diagram">
+        <div class="dual-top">Fellow's Core Fellowship Capstone</div>
+        <div class="dual-branches">
+          <div class="branch">
+            <div class="check">✓</div>
+            <div class="branch-title">In‑domain (AI / clinical intelligence)</div>
+            <div class="branch-sub">Satisfies the core capstone <strong>and</strong> the Distinction Track's KSJA milestone — triad mentorship &amp; shared‑desk support apply.</div>
+          </div>
+          <div class="branch dim">
+            <div class="check">✓</div>
+            <div class="branch-title">Any other domain</div>
+            <div class="branch-sub">Satisfies the core capstone as normal. Distinction Track support simply doesn't apply — no penalty, no exclusion.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GOALS ===================== -->
+    <section class="panel" id="panel-goals">
+      <h2 class="panel-title">Goals</h2>
+      <p class="panel-lede">What the Distinction Track is meant to achieve, in the fellow's first cohort and over time.</p>
+      <ul class="plain">
+        <li><strong>Every participating fellow ships ≥1 abstract and ≥1 manuscript or disseminated implementation report.</strong></li>
+        <li>Builds an <strong>emerging‑area pipeline</strong> in AI/clinical‑intelligence, feeding future Signature Programs.</li>
+        <li>Establishes a <strong>scholarly floor</strong> across APP practice — success measured by participation breadth, not just output count.</li>
+        <li>Safely evaluates AI‑CDS tools already entering clinical workflow — scholarship and institutional risk management in one motion.</li>
+        <li><strong>Fellow retention</strong> is an explicit success metric alongside outputs shipped.</li>
+        <li>Recurs <strong>annually, cohort‑aligned with the base fellowship's intake</strong> <span class="assume">assumption</span> — a standing Distinction Track, not a one‑off pilot.</li>
+      </ul>
+    </section>
+
+    <!-- ===================== OPERATIONS ===================== -->
+    <section class="panel" id="panel-ops">
+      <h2 class="panel-title">Operations</h2>
+      <p class="panel-lede">How the Distinction Track runs alongside the core fellowship's existing structure.</p>
+
+      <table class="opstable">
+        <tr><th>Element</th><th>Detail</th></tr>
+        <tr><td class="k">Base fellowship</td><td class="v">Existing, unchanged — out of scope here.</td></tr>
+        <tr><td class="k">Distinction Track effort</td><td class="v">~0.1–0.2 FTE pooled protected time, incremental on top of the core fellowship.</td></tr>
+        <tr><td class="k">Cohort</td><td class="v">4–8 fellows, opt‑in from the base fellowship population <span class="assume">assumption</span>, across service lines.</td></tr>
+        <tr><td class="k">Mentorship</td><td class="v">Triad: clinical mentor + informatics/data‑science mentor + scholarship/writing support.</td></tr>
+        <tr><td class="k">Cadence</td><td class="v">Monthly didactics, added to the base fellowship's existing rhythm.</td></tr>
+        <tr><td class="k">Shared support</td><td class="v">Same shared scholarship desk as the broader Clinical Scholar Program — mentor matching, writing/stats help, QI/IRB navigation, submission support.</td></tr>
+        <tr><td class="k">Governance</td><td class="v">Owned by Theme G; light governance via Scholarship Councils, tracking outputs and mentors.</td></tr>
+        <tr><td class="k">Selection</td><td class="v">Opt‑in within the existing fellow cohort <span class="assume">assumption</span> — proposed as director nomination + brief proposal, reviewed by Scholarship Council.</td></tr>
+      </table>
+    </section>
+
+    <!-- ===================== ASSESSMENT ===================== -->
+    <section class="panel" id="panel-assess">
+      <h2 class="panel-title">Assessment</h2>
+      <p class="panel-lede">Two layers: fellow progress against milestones, and whether a service line can supply a qualified mentor.</p>
+
+      <h3 style="font-family:'Newsreader',serif; font-size:18px; font-weight:600; margin:0 0 10px;">Faculty mentor readiness (KSJA tiers)</h3>
+      <p class="panel-lede" style="margin-bottom:14px;">This mentor‑readiness ladder follows OSF's standard Knowledge–Skills–Judgment–Attitudes readiness model, sourced from the Faculty Scholarly Readiness brief — a different sequencing from the fellow curriculum's Knowledge–Abilities–Judgment–Skills model on the Competency Model tab. One assesses what a <em>mentor</em> is ready to guide; the other structures what a <em>fellow</em> learns.</p>
+      <div class="tier-row">
+        <div class="tier">
+          <div class="tier-num">TIER 1</div>
+          <h4>Foundational</h4>
+          <p>Expert clinician/teacher; limited scholarly experience.</p>
+          <div class="tier-support">Support: paired with a mentor‑capable anchor + core KSJA development.</div>
+        </div>
+        <div class="tier">
+          <div class="tier-num">TIER 2</div>
+          <h4>Developing</h4>
+          <p>Has mentored ≥1 output; building independence.</p>
+          <div class="tier-support">Support: light coaching; draws on the shared desk as needed.</div>
+        </div>
+        <div class="tier">
+          <div class="tier-num">TIER 3</div>
+          <h4>Mentor‑capable</h4>
+          <p>Independently mentors Clinical Scholar work and develops others.</p>
+          <div class="tier-support">Role: anchors the program; seeds the next cohort.</div>
+        </div>
+      </div>
+      <p class="panel-lede" style="margin:14px 0 26px;">Each Distinction Track mentor triad should include at least one Tier‑2+ mentor for the informatics/scholarship role <span class="assume">assumption</span> — extending the base program's "one Tier‑3 anchor" requirement to the Distinction Track specifically.</p>
+
+      <h3 style="font-family:'Newsreader',serif; font-size:18px; font-weight:600; margin:0 0 10px;">Fellow milestones</h3>
+      <p class="panel-lede">The Q1–Q4 arc (see Competency Model tab) doubles as the assessment checkpoint structure — each quarter has a concrete, reviewable deliverable, culminating in the required abstract and manuscript/report.</p>
+    </section>
+
+    <!-- ===================== FINANCE ===================== -->
+    <section class="panel" id="panel-finance">
+      <h2 class="panel-title">Finance</h2>
+      <p class="panel-lede">Structural principles only — no dollar figures, per the source materials.</p>
+
+      <div class="finance-principle">
+        <div class="fmark">§</div>
+        <div class="ftext"><strong>Separate, modest Theme G line</strong><span>Never draws from Signature Program dollars or the ~80–90% concentration reserved for the concentrated research bet.</span></div>
+      </div>
+      <div class="finance-principle">
+        <div class="fmark">§</div>
+        <div class="ftext"><strong>Pooled, not duplicated</strong><span>One shared scholarship desk serves all Clinical Scholar Program activity — the Distinction Track draws on the same infrastructure rather than standing up its own.</span></div>
+      </div>
+      <div class="finance-principle">
+        <div class="fmark">§</div>
+        <div class="ftext"><strong>Hours and pockets, not FTE blocks</strong><span>~0.1–0.2 FTE pooled protected time, described explicitly as "light, not 50% effort."</span></div>
+      </div>
+      <div class="finance-principle">
+        <div class="fmark">§</div>
+        <div class="ftext"><strong>Dual‑count reduces marginal cost</strong><span>Because an in‑domain capstone satisfies both the core fellowship and the Distinction Track milestone, the Distinction Track adds mentorship and support without funding a second, parallel project per fellow.</span></div>
+      </div>
+    </section>
+
+    <!-- ===================== SAMPLE PROJECT ===================== -->
+    <section class="panel" id="panel-sample">
+      <h2 class="panel-title">Sample Project — Illustration</h2>
+      <p class="panel-lede">Not an actual fellow project — a real, published architecture used here to show what a strong Distinction Track capstone could look like end to end, and how it exercises the Competency Model. <a class="source-link" href="https://drvoz.github.io/pop_intelligence/" target="_blank" rel="noopener">Population Intelligence Architecture ↗</a></p>
+      <p class="panel-lede" style="margin-top:-18px;">A repeatable pipeline that turns covered‑lives data into clinical intelligence — patient archetypes validated in parallel by clinicians and by finance, using diabetes as its first instance. <span class="assume">assumption</span> A fellow's actual project would scope down to one bounded slice of this pipeline — e.g., validating a single archetype for one condition at one site — not the full multi‑condition architecture shown here.</p>
+
+      <h3 style="font-family:'Newsreader',serif; font-size:18px; font-weight:600; margin:24px 0 4px;">The pipeline — data becomes intelligence</h3>
+      <div class="pipeline">
+        <div class="pl-step">
+          <div class="pl-num">0</div>
+          <div class="pl-body">
+            <h4>Covered‑Lives Data Substrate</h4>
+            <p>Claims, clinical (labs, vitals, meds), enrollment, and social‑need data across the population.</p>
+            <div class="pl-example">Diabetes instance: ~40,000 covered lives → 2,800 with diabetes → 2,730 eligible adults</div>
+          </div>
+        </div>
+        <div class="pl-step">
+          <div class="pl-num">1</div>
+          <div class="pl-body">
+            <h4>Clinical Signal Selection</h4>
+            <p>Domain experts choose which clinically meaningful parameters the model is allowed to see.</p>
+            <div class="pl-example">A1c &amp; glucose, blood pressure, disease duration, comorbidity, social/resource factors</div>
+          </div>
+        </div>
+        <div class="pl-step">
+          <div class="pl-num">2</div>
+          <div class="pl-body">
+            <h4>Archetype Discovery</h4>
+            <p>Unsupervised clustering finds like‑groups on the chosen signals, sized and positioned by clinical complexity.</p>
+            <div class="pl-example">88% of adults resolve into 6 distinct, intervenable phenotypes (330 unclassified)</div>
+          </div>
+        </div>
+        <div class="pl-step">
+          <div class="pl-num">3</div>
+          <div class="pl-body">
+            <h4>Intelligence Enrichment</h4>
+            <p>Each archetype is assigned a primary goal, a matched intervention, an intensity, and a cost signature.</p>
+            <div class="pl-example">e.g., High A1c &amp; glucose → glycemic rescue → pharmacy + endocrinology (intensive)</div>
+          </div>
+        </div>
+        <div class="pl-step keystone">
+          <div class="pl-num">4</div>
+          <div class="pl-body">
+            <h4>Dual Validation — the keystone</h4>
+            <p>Intelligence is trusted only once clinicians and finance both sign off; either can send an archetype back for rework.</p>
+            <div class="pl-example">Trusted = clinically coherent AND economically credible</div>
+          </div>
+        </div>
+        <div class="pl-step">
+          <div class="pl-num">5</div>
+          <div class="pl-body">
+            <h4>Targeted Action &amp; Resource Reallocation</h4>
+            <p>Investment shifts from broad, low‑yield outreach to phenotype‑specific interventions.</p>
+            <div class="pl-example">85% of patients concentrate in just 3 phenotypes</div>
+          </div>
+        </div>
+        <div class="pl-step">
+          <div class="pl-num">6</div>
+          <div class="pl-body">
+            <h4>Prospective Measurement &amp; Learning Loop</h4>
+            <p>Baseline → launch → measure → evaluate over a multi‑year horizon; outcomes re‑open validation upstream.</p>
+            <div class="pl-example">Net savings = avoided cost of care − intervention cost</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Newsreader',serif; font-size:18px; font-weight:600; margin:28px 0 10px;">Dual validation, up close</h3>
+      <div class="grid-2" style="margin-bottom:26px;">
+        <div class="card">
+          <h4>Clinical lens — "Does this make sense?"</h4>
+          <p>Are the groups clinically distinct and coherent? Is each genuinely intervenable? Does the intervention fit the phenotype and standard of care? Is the risk tiering defensible?</p>
+        </div>
+        <div class="card">
+          <h4>Financial lens — "Does this hold?"</h4>
+          <p>What's the total cost of care per archetype, against a risk‑adjusted healthy comparator? Does the savings test clear? What's the break‑even and ROI?</p>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Newsreader',serif; font-size:18px; font-weight:600; margin:0 0 10px;">Illustrative economics (diabetes instance)</h3>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-value">2.45×</div><div class="stat-label">Diabetes cost multiple vs. matched healthy comparator</div></div>
+        <div class="stat-card"><div class="stat-value">2.7%</div><div class="stat-label">Cost reduction needed to break even on a $500 PPPY intervention</div></div>
+        <div class="stat-card"><div class="stat-value">84%</div><div class="stat-label">Base‑case ROI, enhanced primary care cohort</div></div>
+        <div class="stat-card"><div class="stat-value">3–5 yr</div><div class="stat-label">Credible evaluation horizon — Year 1 may run flat</div></div>
+      </div>
+      <p class="panel-lede" style="margin-bottom:26px;">Figures are the source project's own illustrative planning estimates, not guaranteed savings — shown here only to demonstrate what a fully worked economic case looks like.</p>
+
+      <h3 style="font-family:'Newsreader',serif; font-size:18px; font-weight:600; margin:0 0 10px;">How this exercises the Competency Model</h3>
+      <table class="opstable">
+        <tr><th>Pipeline stage</th><th>Domain exercised</th></tr>
+        <tr><td class="k">Signal selection (Layers 0–1)</td><td class="v">Knowledge — clinical/data foundations; Skills — Question Framing</td></tr>
+        <tr><td class="k">Archetype discovery (Layer 2)</td><td class="v">Abilities — Pattern Recognition, Systems Reasoning</td></tr>
+        <tr><td class="k">Intelligence enrichment (Layer 3)</td><td class="v">Skills — Evaluation Design, Model Appraisal</td></tr>
+        <tr><td class="k">Dual validation (Layer 4)</td><td class="v"><strong>Judgment</strong> — Trust, Evidence &amp; Risk Judgment, almost verbatim: "trusted only once both lenses agree"</td></tr>
+        <tr><td class="k">Action &amp; measurement (Layers 5–6)</td><td class="v">Skills — Scientific Communication, Implementation</td></tr>
+      </table>
+      <p class="panel-lede" style="margin-bottom:8px;">The dual‑validation gate is a near‑literal illustration of the model's Judgment domain — and its clinical/financial/operational governance lenses mirror the Distinction Track's own triad mentorship (clinical mentor + informatics/data‑science mentor + scholarship support) <span class="assume">assumption</span> — the parallel isn't stated in the source, drawn here for illustration.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    Prepared for executive discussion — draft synthesis, not yet an approved OSF policy, governance charter, or formal Board action. Companion to the Clinical Scholar Program, APP AI &amp; Clinical Intelligence Fellowship, and Faculty KSJA Scholarly Readiness briefs. The Competency Model tab's Knowledge–Abilities–Judgment–Skills sequence is adapted, and scaled for APP Fellows, from the Innovator Framework (draft v0.1). Items marked <span class="assume" style="margin-left:2px;">assumption</span> are drafting assumptions made to complete this synthesis and should be confirmed or revised.
+  </footer>
+
+</div>
+
+<script>
+  // ---- Tab switching ----
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      window.scrollTo({top: document.getElementById('tabNav').offsetTop - 20, behavior:'smooth'});
+    });
+  });
+
+  // ---- Competency model stamp interactive: Knowledge → Abilities → Judgment → Skills ----
+  // Adapted from the Innovator Framework (Knowledge, Abilities,
+  // Judgment, Skills; judgment sequenced before skills), scaled from physician-innovator
+  // scope down to APP Fellows evaluating AI/clinical-intelligence tools at the point of care.
+  const ksjaData = [
+    {
+      letter:'K', word:'Knowledge', title:'What do I understand?',
+      lede:'The conceptual foundation — what a fellow needs to know before they can credibly judge an AI tool at all.',
+      bullets:[
+        'AI/ML foundations and clinical decision support; validation and evidence standards (TRIPOD‑AI, STARD); FDA Software‑as‑a‑Medical‑Device basics.',
+        'The OSF data and EHR ecosystem; data governance, bias, and drift.',
+        'The QI‑vs‑IRB distinction and the basics of implementation science.',
+        'How a finding becomes adopted practice — stakeholder engagement and informatics partnership.'
+      ],
+      outputLabel:'Produces',
+      output:'A grounded literature and landscape review framing a real clinical‑AI question.'
+    },
+    {
+      letter:'A', word:'Abilities', title:'How do I perceive and process complexity?',
+      lede:'Enduring cognitive capacities, not a body of information or a single deliverable — per the Innovator Framework, the hardest competencies to teach, and the ones that separate fellows with similar technical skill but different outcomes.',
+      bullets:[
+        'Pattern Recognition — noticing when an AI/CDS output doesn\'t fit the patient in front of you.',
+        'Systems Reasoning — seeing how one tool\'s recommendation ripples through workflow and other decisions.',
+        'Tolerance for Ambiguity — acting well when model confidence or evidence is incomplete.',
+        'Collaborative Intelligence — knowing when to defer to a mentor and when to raise a concern.'
+      ],
+      outputLabel:'Cultivated through',
+      output:'Triad mentorship and case‑based discussion across the fellowship year — not a single deliverable.'
+    },
+    {
+      letter:'J', word:'Judgment', title:'What should I do here?',
+      lede:'The hinge of the model, placed deliberately before Skills. Judgment decides whether, when, and how to act — knowledge and skill only pay off if judgment points them at the right problem.',
+      bullets:[
+        'Trust Judgment — is this AI tool trustworthy and clinically appropriate here?',
+        'Evidence Judgment — is there enough validation evidence to rely on this, or should I verify further?',
+        'Risk Judgment — weighing benefit vs. harm for this patient, anchored in "Greatest Care and Love."',
+        'Escalation Judgment — knowing the limits of one\'s own and the model\'s expertise, and when to call in a colleague.'
+      ],
+      outputLabel:'Produces',
+      output:'A benefit/risk and appropriateness appraisal for the tool studied.'
+    },
+    {
+      letter:'S', word:'Skills', title:'How do I execute the decision?',
+      lede:'The observable behaviors through which a judgment, once made, is carried out — how intention becomes a completed evaluation.',
+      bullets:[
+        'Question Framing — turning an observation about an AI tool into an answerable evaluation question.',
+        'Evaluation Design — building the QI/implementation analysis plan with informatics partners.',
+        'Model Appraisal — reading calibration and performance metrics; spotting bias or drift signals.',
+        'Scientific Communication — abstract, manuscript, symposium presentation, teaching the next cohort.'
+      ],
+      outputLabel:'Produces',
+      output:'A completed evaluation/QI study — abstract and manuscript or implementation report.'
+    }
+  ];
+
+  const ksjaRow = document.getElementById('ksjaRow');
+  const ksjaDetail = document.getElementById('ksjaDetail');
+
+  function renderKsjaDetail(idx){
+    const d = ksjaData[idx];
+    const bulletItems = d.bullets.map(b => `<li>${b}</li>`).join('');
+    ksjaDetail.innerHTML = `
+      <h3>${d.letter} — ${d.word}: ${d.title}</h3>
+      <p>${d.lede}</p>
+      <ul class="ksja-bullets">${bulletItems}</ul>
+      <div class="ksja-output"><strong>${d.outputLabel}</strong>${d.output}</div>
+    `;
+  }
+
+  ksjaData.forEach((d, idx) => {
+    const stamp = document.createElement('div');
+    stamp.className = 'ksja-stamp' + (idx === 0 ? ' active' : '');
+    stamp.innerHTML = `<span class="ksja-letter">${d.letter}</span><span class="ksja-word">${d.word}</span>`;
+    stamp.addEventListener('click', () => {
+      document.querySelectorAll('.ksja-stamp').forEach(s => s.classList.remove('active'));
+      stamp.classList.add('active');
+      renderKsjaDetail(idx);
+    });
+    ksjaRow.appendChild(stamp);
+  });
+  renderKsjaDetail(0);
+</script>
+
+</body>
+</html>
